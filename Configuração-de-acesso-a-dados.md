@@ -17,7 +17,7 @@ try
    // [...]
    // Exibe contratos...
 }
-catch(StrategyForContextNotFoundException $e)
+catch(StrategyNotFoundException $e)
 {
    // Acesso negado...
 }
