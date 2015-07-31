@@ -17,3 +17,6 @@ $contratos = $estrategia->fetchContratos();
 ## Entendendo a estrutura
 
 Para criar uma estrutura de acesso a dados personalizada precisamos ter em mente que precisaremos de três coisas: um *TableGateway*, responsável por executar as operações nos banco de dados, ao menos uma *Strategy* de acesso aos dados, e um *StrategyManager*, responsável por fazer a escolha da estratégia de acordo com as regras definidas no mesmo.
+
+### StrategyManager
+![](http://i.imgur.com/k6dDoPR.png)
