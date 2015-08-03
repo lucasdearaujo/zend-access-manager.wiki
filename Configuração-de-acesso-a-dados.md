@@ -9,7 +9,8 @@ try
    $usuario = (new UserContainer())->getCurrentUser();
 
    // Obtém a estratégia de acesso definida para o usuário
-   $estrategia = ContratoStrategyManager::getStrategyFor($usuario);
+   $sm = new ContratoStrategyManager();
+   $estrategia = $sm->getStrategyFor($usuario);
 
    // Acessa os dados de acordo com a estratégia
    $contratos = $estrategia->fetchContratos();
