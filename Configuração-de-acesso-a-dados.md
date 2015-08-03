@@ -63,6 +63,7 @@ interface ContractStrategyInterface extends DataAccessStrategyInterface
 ### Implementando a interface de acesso a dados
 Nesse exemplo implementaremos as funções da estratégia que foram definidas na interface.
 
+#### Estratégia de acesso para administradores
 ```php
 class AdminContractAccessStrategy implements ContractStrategyInterface
 {
@@ -81,7 +82,8 @@ class AdminContractAccessStrategy implements ContractStrategyInterface
    public function fetchRecentContracts()
    {
       return $this->getTableGateway()->select(function(Select $select){
-         // $select->where->...
+         $select->order('idcontrato DESC');
+         $select->limit(10);
       });
    }
 
@@ -91,9 +93,64 @@ class AdminContractAccessStrategy implements ContractStrategyInterface
     */
    public function fetchAllContracts()
    {
-      return $this->getTableGateway()->select(function(Select $select){
-         // $select->where->...
+      return $this->getTableGateway()->select();
+   }
+}
+```
+
+### Estratégia de acesso para vendedores
+
+```php
+class SalesContractAccessStrategy implements ContractStrategyInterface
+{
+   /**
+    * Configura a estratégia
+    */
+   public function __construct()
+   {
+      $this->setTableGateway(new ContractTable());
+   }
+
+   /**
+    * Localiza os contratos recentes
+    * @return ResultSet
+    */
+   public function fetchRecentContracts()
+   {
+      $user = (new UserContainer())->getUser();
+
+      return $this->getTableGateway()->select(function(Select $select) use($user) {
+         $select->where->equalTo('idsalesman', $user->getId());
+         $select->order('idcontract DESC');
+         $select->limit(10);
       });
+   }
+
+   /**
+    * Localiza todos os contratos
+    * @return ResultSet
+    */
+   public function fetchAllContracts()
+   {
+      $user = (new UserContainer())->getUser();
+      return $this->getTableGateway()->select(function(Select $select){
+         $select->where->equalTo('idsalesman', $user->getId());
+      });
+   }
+}
+```
+
+### Criando um StrategyManager
+
+O StrategyManager é o elemento responsável por ler o contexto da aplicação, e retornar qual a melhor estratégia para o contexto, de acordo com o que fora definido pelo programador.
+
+```php
+class ContractStrategyManager extends AbstractStrategyManager
+{
+   public function configure()
+   {
+      $this->getDictionary()->add('AdminStrategy', new AdminContractAccessStrategy());
+      $this->getDictionary()->add('AdminStrategy', new SalesContractAccessStrategy());
    }
 }
 ```
