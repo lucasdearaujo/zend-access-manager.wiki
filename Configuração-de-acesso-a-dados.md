@@ -35,6 +35,8 @@ Para criar uma estrutura de acesso a dados personalizada devemos ter em mente qu
 
 ### Criando um TableGateway
 
+Por definição, toda estratégia de acesso a dados, precisa estar ligada a um tablegateway. Portanto, se vai fazer uma estratégia de acesso a dados, o primeiro a se fazer, é criar a classe que acessa os dados, para em seguida, executá-la na estratégia.
+
 ```php
 class ContractTable extends AbstractTableGateway
 {
