@@ -59,3 +59,41 @@ interface ContractStrategyInterface extends DataAccessStrategyInterface
    public function fetchAllContracts();
 } 
 ```
+
+### Implementando a interface de acesso a dados
+Nesse exemplo implementaremos as funções da estratégia que foram definidas na interface.
+
+```php
+class AdminContractAccessStrategy implements ContractStrategyInterface
+{
+   /**
+    * Configura a estratégia
+    */
+   public function __construct()
+   {
+      $this->setTableGateway(new ContractTable());
+   }
+
+   /**
+    * Localiza os contratos recentes
+    * @return ResultSet
+    */
+   public function fetchRecentContracts()
+   {
+      return $this->getTableGateway()->select(function(Select $select){
+         // $select->where->...
+      });
+   }
+
+   /**
+    * Localiza todos os contratos
+    * @return ResultSet
+    */
+   public function fetchAllContracts()
+   {
+      return $this->getTableGateway()->select(function(Select $select){
+         // $select->where->...
+      });
+   }
+}
+```
