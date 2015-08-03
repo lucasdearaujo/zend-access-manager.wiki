@@ -5,16 +5,25 @@ O StrategyManager, dentro do sistema, será a engrenagem responsável pela leitu
 
 ### Implementação
 ```php
+/**
+ * Mediador de seleção de estratégias para envio de pacotes.
+ */
 class PackageStrategyManager extends AbstractStrategyManager
 {
+   /**
+    * Define as estratégias disponíveis
+    */
    public function configure()
    {
-      $this->addStrategy('Default', new DefaultPackageStrategy());
-      $this->addStrategy('Sedex',   new SedexPackageStrategy());
-      $this->addStrategy('Sedex10', new Sedex10PackageStrategy());
-      $this->addStrategy('PAC',     new PacPackageStrategy());
+      $this->addStrategy('Default', [new DefaultPackageStrategy()]);
+      $this->addStrategy('Sedex',   [new SedexPackageStrategy()]);
+      $this->addStrategy('Sedex10', [new Sedex10PackageStrategy()]);
+      $this->addStrategy('PAC',     [new PacPackageStrategy()]);
    }
 
+   /**
+    * Faz a leitura de um contexto e retorna a estratégia adequada
+    */
    public function getStrategyForContext($context)
    {
        $strategyName = $this->matchBetterStrategyForContext($context);
