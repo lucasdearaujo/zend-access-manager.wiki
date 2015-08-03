@@ -30,3 +30,28 @@ Para criar uma estrutura de acesso a dados personalizada devemos ter em mente qu
 
 ### StrategyManager
 ![](http://i.imgur.com/k6dDoPR.png)
+
+## Criando uma estratégia de acesso a dados
+
+### Criando um TableGateway
+
+```php
+class ContractTable extends AbstractTableGateway
+{
+   public function __construct()
+   {
+      $this->table = "cad_contrato";
+      $this->adapter = GlobalAdapterFeature::getStaticAdapter();
+   }
+}
+```
+
+### Criando uma interface de acesso a dados
+
+```php
+interface ContractStrategyInterface extends DataAccessStrategyInterface
+{
+   public function fetchRecentContracts();
+   public function fetchAllContracts();
+} 
+```
