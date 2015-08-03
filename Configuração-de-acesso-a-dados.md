@@ -147,10 +147,15 @@ O StrategyManager é o elemento responsável por ler o contexto da aplicação, 
 ```php
 class ContractStrategyManager extends AbstractStrategyManager
 {
-   public function configure()
+   public function getStrategyForContext($context)
    {
-      $this->getDictionary()->add('AdminStrategy', new AdminContractAccessStrategy());
-      $this->getDictionary()->add('AdminStrategy', new SalesContractAccessStrategy());
+      $user = $context;
+
+      switch($user->getType())
+      {
+         case UserType::Admin: return new AdminContractAccessStrategy();
+         case UserType::Sales: return new SalesContractAccessStrategy();
+      }
    }
 }
 ```
