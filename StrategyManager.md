@@ -8,7 +8,7 @@ O StrategyManager, dentro do sistema, será a engrenagem responsável pela leitu
 /**
  * Mediador de seleção de estratégias para envio de pacotes.
  */
-class PackageStrategyManager extends AbstractStrategyManager
+class DeliveryStrategyManager extends AbstractStrategyManager
 {
    /**
     * Define as estratégias disponíveis
@@ -36,7 +36,7 @@ class PackageStrategyManager extends AbstractStrategyManager
 
 ```php
 $cep = '87710-130';
-$psm = new PackageStrategyManager();
-return $psm->getStrategyForContext($cep);
+$dsm = new DeliveryStrategyManager();
+return $dsm->getStrategyForContext($cep);
 
 ```
