@@ -22,6 +22,18 @@ class DeliveryStrategyManager extends AbstractStrategyManager
    }
 
    /**
+    * Seleciona a melhor estratégia para o contexto
+    */
+   private function matchBetterStrategyForContext($context)
+   {
+       /*switch($context)
+       {
+          case: 'Something':
+             return ...;
+       }*/
+   }
+
+   /**
     * Faz a leitura de um contexto e retorna a estratégia adequada
     */
    public function getStrategyForContext($context)
