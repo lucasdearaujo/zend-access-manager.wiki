@@ -15,10 +15,10 @@ class DeliveryStrategyManager extends AbstractStrategyManager
     */
    public function configure()
    {
-      $this->addStrategy('Default', [new DefaultPackageStrategy()]);
-      $this->addStrategy('Sedex',   [new SedexPackageStrategy()]);
-      $this->addStrategy('Sedex10', [new Sedex10PackageStrategy()]);
-      $this->addStrategy('PAC',     [new PacPackageStrategy()]);
+      $this->addStrategy('Default', new DefaultPackageStrategy());
+      $this->addStrategy('Sedex',   new SedexPackageStrategy());
+      $this->addStrategy('Sedex10', new Sedex10PackageStrategy());
+      $this->addStrategy('PAC',     new PacPackageStrategy());
    }
 
    /**
