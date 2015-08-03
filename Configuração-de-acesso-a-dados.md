@@ -35,7 +35,7 @@ Para criar uma estrutura de acesso a dados personalizada devemos ter em mente qu
 
 ### Criando um TableGateway
 
-Por definição, toda estratégia de acesso a dados, precisa estar ligada a um tablegateway. Portanto, se vai fazer uma estratégia de acesso a dados, o primeiro a se fazer, é criar a classe que acessa os dados, para em seguida, executá-la na estratégia.
+Por definição, toda estratégia de acesso a dados, precisa estar ligada a um tablegateway. Portanto, se vai fazer uma estratégia de acesso a dados, o primeiro a se fazer, é criar a classe que acessa os dados, para em seguida, executá-la na estratégia. Para mais informações, veja a [documentação](http://framework.zend.com/manual/current/en/modules/zend.db.table-gateway.html) do ZendFramework 2.
 
 ```php
 class ContractTable extends AbstractTableGateway
@@ -49,6 +49,8 @@ class ContractTable extends AbstractTableGateway
 ```
 
 ### Criando uma interface de acesso a dados
+
+A interface, é um padrão que deverá ser seguido pelas estratégias de acesso aos dados. Isto é, presume-se existem diferentes estratégias, para se fazer as mesmas coisas, então, deverão as estratégias de acesso a dados implementar igualmente, os métodos definidos na interface, cada qual com sua regra específica. 
 
 ```php
 interface ContractStrategyInterface extends DataAccessStrategyInterface
