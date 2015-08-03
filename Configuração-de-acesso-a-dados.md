@@ -159,3 +159,17 @@ class ContractStrategyManager extends AbstractStrategyManager
    }
 }
 ```
+
+### Implementando as estratégias
+
+```php
+class ContractController extends AbstractActionController
+{
+   public function indexAction()
+   {
+      $user = (new UserContainer())->getUser();
+      $manager = new ContractStrategyManager();
+      $strategy = $manager->getStrategyFor($manager);
+   }
+}
+```
