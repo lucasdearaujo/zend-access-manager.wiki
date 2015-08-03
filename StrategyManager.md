@@ -21,3 +21,13 @@ class PackageStrategyManager extends AbstractStrategyManager
        return $this->getStrategy($strategyName);
    }
 }
+```
+
+### Utilização
+
+```php
+$cep = '87710-130';
+$psm = new PackageStrategyManager();
+return $psm->getStrategyForContext($cep);
+
+```
